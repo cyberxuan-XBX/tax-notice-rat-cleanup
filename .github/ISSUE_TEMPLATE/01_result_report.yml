@@ -1,0 +1,192 @@
+name: "回報檢查結果"
+description: "跑完工具之後回報結果，用選的就好，不需要貼畫面文字或檔案。"
+title: "[回報] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 這裡是公開的，所有人都看得到
+
+        - **不要上傳任何檔案**，畫面截圖也不要。
+        - **不要貼** `report_`、`evidence_` 資料夾裡的任何內容。
+        - **不要貼**密碼、帳號、電腦名稱、使用者名稱、聊天內容。標題也一樣是公開的。
+        - 這張表單擋不住附件，也擋不住貼上的文字，請自己不要放。
+
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: "Windows 版本"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "更舊"
+        - "不確定"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: processor_type
+    attributes:
+      label: "處理器類型"
+      options:
+        - "Intel 或 AMD"
+        - "ARM"
+        - "不知道"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: entry_point
+    attributes:
+      label: "用的是哪個入口"
+      options:
+        - "START.cmd（中文畫面）"
+        - "advanced 裡的進階腳本（英文畫面）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: first_result
+    attributes:
+      label: "第一次檢查的結果"
+      description: "選最接近畫面上寫的那一項。括號裡是畫面上的字。有回報好幾台的話，選最嚴重的那一台。"
+      options:
+        - "沒有發現（沒有找到這隻木馬的已知痕跡）"
+        - "檢查不完整（有些位置讀不到，檢查不完整）"
+        - "有不尋常的地方但不足以判斷（有些地方看起來不尋常，但不足以判斷是這隻木馬）"
+        - "有發現，按了 Y，清完了（清除完成）"
+        - "有發現，按了 Y，列出的清了，但還有剩的（列出的項目清掉了，但還有工具不會處理或沒檢查到的部分）"
+        - "有發現，按了 Y，但沒清乾淨（有些項目沒有清掉）"
+        - "有發現，按了 Y，但什麼都沒清（因為備份沒有成功）"
+        - "有發現，按了 Y，但項目變了所以沒清（因為清除前再看一次時，項目和剛才列的不一樣了）"
+        - "有發現，按了 Y，但清除中斷（清除程式沒有正常跑完）"
+        - "有發現，我沒有按 Y（電腦維持原狀，上面列的項目還在）"
+        - "有發現，但工具說清不了（這些項目本工具沒辦法自動清除）"
+        - "檢查沒跑完（檢查沒有正常跑完）"
+        - "出錯了（工具發生錯誤）"
+        - "進階腳本：沒有發現（no specific indicator 或 FOUND: no item this cleaner handles）"
+        - "進階腳本：有警示或不尋常的地方（WARNING SIGNS 或 unusual, but not enough 或 LEFT ALONE）"
+        - "進階腳本：有發現，沒有清除"
+        - "進階腳本：有發現，已清除，沒有出現失敗訊息"
+        - "進階腳本：有發現，沒清乾淨（FAILED 或 NOTHING WAS REMOVED）"
+        - "其他，或看不出來"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: second_result
+    attributes:
+      label: "清除並重新啟動後，再檢查一次的結果"
+      options:
+        - "還沒做到這一步"
+        - "不適用（第一次沒有發現，或沒有做清除）"
+        - "沒有發現了（清除並重開機後的第二次檢查沒有找到這隻木馬的痕跡）"
+        - "還有少量殘留（上次清除後還有殘留）"
+        - "又冒出來了（自動啟動的項目又出現了）"
+        - "有不尋常的地方但不足以判斷（有些地方看起來不尋常，但不足以判斷是這隻木馬）"
+        - "還有發現，但工具說清不了（這些項目本工具沒辦法自動清除）"
+        - "工具說還沒重開機（清除之後還沒有重開機）"
+        - "檢查不完整（有些位置讀不到，檢查不完整）"
+        - "檢查沒跑完或出錯了"
+        - "進階腳本：沒有發現了（FOUND: no item this cleaner handles）"
+        - "進階腳本：還有發現"
+        - "其他，或看不出來"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: found_categories
+    attributes:
+      label: "畫面列了哪幾類（可複選，沒有列任何項目就不用勾）"
+      description: |
+        進階腳本的英文畫面看不懂要對哪一項時，不用勾。
+      options:
+        - label: "木馬藏身資料夾裡有認得的木馬檔案"
+        - label: "開機自動執行木馬的排程"
+        - label: "木馬裝的系統服務"
+        - label: "木馬的開機啟動項"
+        - label: "偷 LINE 資料的工具"
+        - label: "被解開成明文的 LINE 聊天資料庫"
+        - label: "硬碟上有木馬的檔案"
+        - label: "有一個系統程式（svchost）的啟動來源不尋常，可能是木馬還在記憶體裡，也可能是別的原因"
+        - label: "系統裡有名稱是 tp_ 加數字的驅動暫存檔或服務，這隻木馬可能用這種名稱，也可能是別的軟體"
+        - label: "木馬常用的藏身資料夾裡有木馬用過的檔名，但內容工具不認得"
+        - label: "木馬常用的藏身資料夾裡有工具不認得的東西"
+        - label: "木馬常用的藏身資料夾路徑上有捷徑式連結，工具沒有跟進去（需要人工確認）"
+        - label: "有使用者的資料夾路徑上有捷徑式連結，該使用者的 LINE 相關項目沒有檢查（需要人工確認）"
+        - label: "有偷 LINE 資料工具用過的名稱，但沒看到那個工具的內容"
+        - label: "有一個名稱很像木馬排程、但不完全相同的排程"
+        - label: "防毒（Defender）設定了不掃描木馬藏身資料夾所在的位置"
+        - label: "防毒（Defender）有預設動作設定為允許，原因不明"
+        - label: "這是被木馬借用的合法程式，單獨出現不代表中毒"
+        - label: "有名稱是 Rainmeter.bin 的檔案，內容工具不認得"
+        - label: "這台電腦最近查過木馬用過的網址"
+        - label: "hosts 檔裡有木馬用過的網址，也可能是有人為了封鎖它加的"
+        - label: "網路封鎖規則的名稱和木馬用的一樣"
+
+  - type: dropdown
+    id: pcs_checked
+    attributes:
+      label: "檢查了幾台"
+      options:
+        - "1"
+        - "2 到 5"
+        - "6 到 20"
+        - "超過 20"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pcs_with_findings
+    attributes:
+      label: "其中幾台有發現"
+      options:
+        - "0"
+        - "1"
+        - "2 到 5"
+        - "超過 5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: other_antivirus
+    attributes:
+      label: "這台有沒有裝其他防毒"
+      options:
+        - "沒有，只用 Windows 內建的"
+        - "有"
+        - "不確定"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: error_kind
+    attributes:
+      label: "出錯時畫面顯示的是哪一種（選填）"
+      description: "選畫面上顯示的那一句。不用貼任何文字。"
+      options:
+        - "沒有出錯"
+        - "找不到工具檔案。請先把整個壓縮檔解壓縮"
+        - "沒有取得系統管理員權限，什麼都沒做"
+        - "沒有系統管理員權限"
+        - "這次是用 32 位元的程式啟動的，看不到完整的系統，所以沒有檢查，不能當作沒事"
+        - "檢查沒有正常跑完，不能當作沒事"
+        - "有些位置讀不到，檢查不完整，不能當作沒事"
+        - "清除程式沒有正常跑完，不能當作已清除"
+        - "沒有清除任何東西，因為備份沒有成功"
+        - "沒有清除任何東西，因為清除前再看一次時，項目和剛才列的不一樣了"
+        - "有些項目沒有清掉，不能當作處理完畢"
+        - "工具發生錯誤，不能當作沒事"
+        - "進階腳本：Must run as Administrator"
+        - "（其他或看不出來）"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm_no_private_data
+    attributes:
+      label: "送出前確認"
+      options:
+        - label: "我確認沒有上傳檔案，也沒有貼上密碼、帳號、電腦名稱、使用者名稱或聊天內容。"
+          required: true

@@ -1,0 +1,83 @@
+name: "工具出問題"
+description: "工具跑不起來、卡住，或把正常的東西當成木馬時用這一張。"
+title: "[問題] "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 這裡是公開的，所有人都看得到
+
+        - **不要上傳任何檔案**，畫面截圖也不要。
+        - **不要貼** `report_`、`evidence_` 資料夾裡的任何內容。
+        - **不要貼**密碼、帳號、電腦名稱、使用者名稱、聊天內容。標題也一樣是公開的。
+        - 這張表單擋不住附件，也擋不住貼上的文字，請自己不要放。
+
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: "Windows 版本"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "更舊"
+        - "不確定"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: processor_type
+    attributes:
+      label: "處理器類型"
+      options:
+        - "Intel 或 AMD"
+        - "ARM"
+        - "不知道"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stuck_step
+    attributes:
+      label: "卡在哪一步"
+      options:
+        - "解壓縮"
+        - "Windows 擋下不給執行"
+        - "要管理員權限那一步"
+        - "檢查中"
+        - "清除中"
+        - "重新啟動後"
+        - "其他"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: error_kind
+    attributes:
+      label: "出錯時畫面顯示的是哪一種（選填）"
+      description: "選畫面上顯示的那一句。不用貼任何文字。"
+      options:
+        - "點了沒反應，沒有任何文字"
+        - "找不到工具檔案。請先把整個壓縮檔解壓縮"
+        - "沒有取得系統管理員權限，什麼都沒做"
+        - "沒有系統管理員權限"
+        - "這次是用 32 位元的程式啟動的，看不到完整的系統，所以沒有檢查，不能當作沒事"
+        - "檢查沒有正常跑完，不能當作沒事"
+        - "有些位置讀不到，檢查不完整，不能當作沒事"
+        - "清除程式沒有正常跑完，不能當作已清除"
+        - "沒有清除任何東西，因為備份沒有成功"
+        - "沒有清除任何東西，因為清除前再看一次時，項目和剛才列的不一樣了"
+        - "有些項目沒有清掉，不能當作處理完畢"
+        - "工具發生錯誤，不能當作沒事"
+        - "進階腳本：Must run as Administrator"
+        - "（其他或看不出來）"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm_no_private_data
+    attributes:
+      label: "送出前確認"
+      options:
+        - label: "我確認沒有上傳檔案，也沒有貼上密碼、帳號、電腦名稱、使用者名稱或聊天內容。"
+          required: true
